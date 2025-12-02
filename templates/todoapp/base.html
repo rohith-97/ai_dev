@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TODO App</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; }
+      .completed { text-decoration: line-through; color: #666; }
+      .todo { padding: .5rem 0; border-bottom: 1px solid #eee; }
+      .due { color: #b00; font-weight: bold; }
+      .actions { margin-top: .5rem; }
+      form.inline { display: inline; }
+    </style>
+  </head>
+  <body>
+    <h1><a href="/">TODOs</a></h1>
+    {% block content %}{% endblock %}
+  </body>
+</html>

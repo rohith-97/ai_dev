@@ -1,0 +1,29 @@
+{% extends 'todoapp/base.html' %}
+
+{% block content %}
+  <p><a href="{% url 'todo_create' %}">Create new TODO</a></p>
+  {% if todos %}
+    <ul style="list-style:none;padding-left:0">
+      {% for todo in todos %}
+        <li class="todo">
+          <div>
+            <span class="{% if todo.completed %}completed{% endif %}">{{ todo.title }}</span>
+            {% if todo.due_date %}
+              <span class="due">— due {{ todo.due_date }}</span>
+            {% endif %}
+          </div>
+          <div>{{ todo.description|linebreaksbr }}</div>
+          <div class="actions">
+            <a href="{% url 'todo_edit' todo.pk %}">Edit</a>
+             |
+            <a href="{% url 'todo_delete' todo.pk %}">Delete</a>
+             |
+            <a href="{% url 'todo_toggle' todo.pk %}">{% if todo.completed %}Mark unresolved{% else %}Mark resolved{% endif %}</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No todos yet — <a href="{% url 'todo_create' %}">create one</a>.</p>
+  {% endif %}
+{% endblock %}
